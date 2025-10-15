@@ -10,7 +10,7 @@ const correctMessage = document.getElementById('correct');
 
 let targetNumber;
 let attempts = 0;
-const maxNumberOfAttempts = 5;
+let maxNumberOfAttempts = 5; // Third Error, maxNumberOfAttempts was using const, not let
 
 // Returns a random number from min (inclusive) to max (exclusive)
 // Usage:
@@ -43,7 +43,7 @@ function checkGuess() {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
-      tooLowMessage.style.display = '';
+      tooHighMessage.style.display = ''; // Sixth Error is that it said tooLowMessage both areas, should be TooHigh Below
     }
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
@@ -52,7 +52,7 @@ function checkGuess() {
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
   }
 
-  if (attempts ==== maxNumberOfAttempts) {
+  if (attempts === maxNumberOfAttempts) { // First Error is extra = sign
     submitButton.disabled = true;
     guessInput.disabled = true;
   }
@@ -63,21 +63,25 @@ function checkGuess() {
 }
 
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+  for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) {
+    // Fourth Error, Changed element Index <= messages.length to >=
     messages[elementIndex].style.display = 'none';
   }
 }
 
-funtion setup() {
+function setup() { // Second Error is Funtion, not function
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  attempts = 0; // Fifth Error, Max Number of Guesses should be at 5 not 0!,
+
+  //So apparently the fifth error isn't that maxNumberOf Attempts should be 5, but that
+  //it should be at 0 like initially but it should be attempts.
 
   // Enable the input and submit button
-  submitButton.disabeld = false;
+  submitButton.disabled = false; // Seventh Error, the disabled was spelled disabeld or so.
   guessInput.disabled = false;
 
   hideAllMessages();
